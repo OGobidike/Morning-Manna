@@ -16,7 +16,8 @@ services:
       POSTGRES_PASSWORD: manna
       POSTGRES_DB: manna
     ports:
-      - "5432:5432"
+      # This PC only: the containers reach it as db:5432, and nothing outside needs it
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -46,8 +47,8 @@ services:
     # they fill, so a higher limit costs no disk
     command: server -dir=/data -s3 -volume.max=100
     ports:
-      - "8333:8333"   # the S3 API
-      - "8888:8888"   # a web page for browsing the lake's files
+      - "127.0.0.1:8333:8333"   # the S3 API, this PC only
+      - "127.0.0.1:8888:8888"   # a web page for browsing the lake's files, this PC only
     volumes:
       - lakedata:/data
 
