@@ -190,6 +190,8 @@ def test_the_index_never_comes_back_short(bible, monkeypatch):
     question = ASK("fish")
     with indexed.begin() as connection:  # the index alone: its 2 nearest are ASV fishermen
         connection.execute(text("set local hnsw.ef_search = 2"))
+        # pgvector 1.0 keeps scanning until it has enough rows; off shows the shortfall itself
+        connection.execute(text("set local hnsw.iterative_scan = off"))
         alone = connection.execute(
             text(
                 f"select verse_id from {schema}.verse_embeddings where translation = 'KJV' "
