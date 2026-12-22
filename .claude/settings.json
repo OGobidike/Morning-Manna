@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR/backend\" && uv run --extra dev pytest -q"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/backend_tests.py\""
           }
         ]
       }
