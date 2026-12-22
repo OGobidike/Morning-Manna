@@ -111,6 +111,6 @@ The models need the `models` extra: `pip install -e ".[dev,models]"` (it is `xgb
 
 ## Conventions
 
-- ruff, line length 100, rules `E, W, F, I`. Alembic versions are exempt from E501/I001. A project hook (`.claude/settings.json`) formats and lints each edited `.py` file, and runs backend pytest on Stop.
+- ruff, line length 100, rules `E, W, F, I`. Alembic versions are exempt from E501/I001. A project hook (`.claude/settings.json`) formats and lints each edited `.py` file, and a Stop hook (`.claude/hooks/backend_tests.py`) holds Claude's turn open while the backend tests fail, up to three times in a row, then warns. It runs only when `backend/` differs from `origin/main`, and needs the database up.
 - Airflow mounts the repo read-only at `/opt/manna` (only `data/` is writable). Each job has its own venv in the image (`backend`, `pipelines`, `dbt`, `ml`), so a new dependency means rebuilding: `docker compose up -d --build`.
 - Commit messages follow the "Card X.Y" project-card pattern seen in `git log`.
